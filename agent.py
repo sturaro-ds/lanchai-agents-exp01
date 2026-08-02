@@ -22,13 +22,26 @@ agente = create_agent(
     tools=tools
 )
 
+def print_banner():
+    largura = 48
+    borda = "=" * largura
+    linha_vazia = "||" + " " * (largura - 4) + "||"
+
+    print(borda)
+    print(linha_vazia)
+    print("||   🤖  BEM VINDO AO AGENTE STURARO  🤖      ||")
+    print(linha_vazia)
+    print(borda)
+
 
 # WORKFLOW
 if __name__ == '__main__':
 
+    print_banner()
+
     while True:
 
-        pergunta = input('💬 Insira sua pergunta ou digite QUIT para encerrar: ')
+        pergunta = input('\n💬 Insira sua pergunta ou digite QUIT para encerrar: ')
 
         if pergunta == 'QUIT':
             print('\n😊 Voce digitou QUIT, good bye!')
@@ -42,4 +55,4 @@ if __name__ == '__main__':
                 },
                 config={'configurable': {'thread_id': '1'}}
             )
-            print(response['messages'][-1].content)
+            print('\n', response['messages'][-1].content)
