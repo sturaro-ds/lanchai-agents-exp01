@@ -37,7 +37,7 @@ O usuário interage com o **Agente**, que é orientado por um **LLM** (Claude) e
 
 - Python >= 3.13
 - [uv](https://docs.astral.sh/uv/) para gerenciamento de dependências
-- Um banco de dados MySQL local (schema `USP`) acessível
+- Um banco de dados MySQL local (schema `USP`, voce pode alterar para o seu schema alterando o final da db_url) 
 - Chaves de API: Anthropic (Claude) e Tavily
 
 ## Configuração
