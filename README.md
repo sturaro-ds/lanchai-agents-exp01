@@ -15,7 +15,8 @@ O usuário interage com o **Agente**, que é orientado por um **LLM** (Claude) e
 
 ## Funcionalidades
 
-- Agente conversacional via CLI, com memória de sessão (`MemorySaver`), mantendo o contexto da conversa entre perguntas.
+- Agente conversacional com memória de sessão (`MemorySaver`), mantendo o contexto da conversa entre perguntas.
+- Duas formas de uso: **CLI** (`agent.py`) e **interface web em Streamlit** (`app.py`), com streaming de resposta e visibilidade das tools sendo chamadas.
 - **Tool de busca na web** (`web_search`): usa a API da [Tavily](https://tavily.com/) para buscar informações atualizadas na internet.
 - **Tool de banco de dados** (`sql_usp`): usa um sub-agente SQL (`create_sql_agent`) para consultar um banco MySQL local, traduzindo perguntas em linguagem natural para queries SQL.
 
@@ -23,12 +24,14 @@ O usuário interage com o **Agente**, que é orientado por um **LLM** (Claude) e
 
 ```
 01_agent-experiment/
-├── agent.py                     # Ponto de entrada: monta o agente e roda o loop de chat
+├── agent.py                     # Monta o agente (create_agent) e roda o loop de chat via CLI
+├── app.py                       # Interface web em Streamlit, com streaming e status das tools
 ├── src/
 │   ├── mysql_usp_databse.py     # Tool de acesso ao banco MySQL (sub-agente SQL)
 │   └── tavily_web_search.py     # Tool de busca na web via Tavily
 ├── img/
-│   └── arquitetura_conceitual.png
+│   ├── arquitetura_conceitual.png
+│   └── streamlit_rodando.png
 ├── pyproject.toml
 └── uv.lock
 ```
@@ -58,6 +61,8 @@ O usuário interage com o **Agente**, que é orientado por um **LLM** (Claude) e
 
 ## Uso
 
+### CLI
+
 ```bash
 uv run agent.py
 ```
@@ -70,6 +75,16 @@ O agente inicia um loop no terminal:
 
 Digite `QUIT` para encerrar a sessão.
 
+### Interface web (Streamlit)
+
+```bash
+uv run streamlit run app.py
+```
+
+Abre um chat no navegador com streaming de resposta token a token, indicação visual de quando o agente está usando as tools (`web_search`, `sql_usp`) e opção de iniciar uma nova conversa (nova `thread_id`) pela sidebar.
+
+![Interface Streamlit rodando](img/streamlit_rodando.png)
+
 ## Stack
 
 - [LangChain](https://python.langchain.com/) (`create_agent`, `create_sql_agent`)
@@ -77,6 +92,7 @@ Digite `QUIT` para encerrar a sessão.
 - [Anthropic Claude](https://www.anthropic.com/) como LLM
 - [Tavily](https://tavily.com/) para busca na web
 - MySQL (via `pymysql` / `SQLDatabase`)
+- [Streamlit](https://streamlit.io/) para a interface web
 
 ---
 
