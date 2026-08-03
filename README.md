@@ -8,6 +8,8 @@ O objetivo é experimentar o padrão `create_agent` do LangChain, com memória d
 
 ![Arquitetura conceitual do agente](img/arquitetura_conceitual.png)
 
+feito no [www.drawio.com](https://www.drawio.com) 
+
 O usuário interage com o **Agente**, que é orientado por um **LLM** (Claude) e decide, quando necessário, acionar suas **Tools**:
 
 - **MySQL** — consultas SQL em um banco de dados local.
@@ -40,7 +42,7 @@ O usuário interage com o **Agente**, que é orientado por um **LLM** (Claude) e
 
 - Python >= 3.13
 - [uv](https://docs.astral.sh/uv/) para gerenciamento de dependências
-- Um banco de dados MySQL local (schema `USP`, voce pode alterar para o seu schema alterando o final da db_url) 
+- Um banco de dados MySQL local (schema `USP`, voce pode alterar para o seu schema alterando o final da db_url)
 - Chaves de API: Anthropic (Claude) e Tavily
 
 ## Configuração
@@ -50,7 +52,6 @@ O usuário interage com o **Agente**, que é orientado por um **LLM** (Claude) e
    ```bash
    uv sync
    ```
-
 2. Crie um arquivo `.env` na raiz do projeto com as seguintes variáveis:
 
    ```
